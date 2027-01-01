@@ -1,0 +1,36 @@
+{
+  "name": "game-platform-kit",
+  "version": "0.10.9-oss.preview.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Framework-neutral client adapters for browser game SDKs.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "examples",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "node --experimental-strip-types --test --test-concurrency=1 tests/adapters.test.ts tests/playgama.test.ts tests/vk.test.ts tests/safety.test.ts",
+    "example": "node examples/local-web.mjs",
+    "check:types": "tsc -p tsconfig.consumer.json"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}
